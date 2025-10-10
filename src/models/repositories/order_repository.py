@@ -1,8 +1,8 @@
 from src.models.settings.connection import DbConnectionHandler
 from src.models.entities.orders import Order
-from src.models.interfaces.order_interface import OrderInterface
+from src.models.interfaces.order_interface import OrderRepositoryInterface
 
-class OrderRepository(OrderInterface):
+class OrderRepository(OrderRepositoryInterface):
     def __init__(self, db_connection: DbConnectionHandler) -> None:
         self.__db_connection = db_connection
     

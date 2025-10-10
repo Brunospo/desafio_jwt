@@ -1,9 +1,9 @@
 from src.models.settings.connection import DbConnectionHandler
 from src.models.entities.users import User
-from src.models.interfaces.user_interface import UserInterface
+from src.models.interfaces.user_interface import UserRepositoryInterface
 from sqlalchemy.orm.exc import NoResultFound
 
-class UserRepository(UserInterface):
+class UserRepository(UserRepositoryInterface):
     def __init__(self, db_connection: DbConnectionHandler) -> None:
         self.__db_connection = db_connection
     
