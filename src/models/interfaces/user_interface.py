@@ -7,6 +7,6 @@ class UserRepositoryInterface(ABC):
         pass
     
     @abstractmethod
-    def find_user(self, user_id: int) -> User:
+    def find_user_by_username(self, username: str) -> User:
         pass
     

@@ -17,10 +17,10 @@ class UserRepository(UserRepositoryInterface):
                 database.session.rollback()
                 raise exception
 
-    def find_user(self, user_id: int) -> User:
+    def find_user_by_username(self, username: str) -> User:
         with self.__db_connection as database:
             try:
-                user = database.session.query(User).filter_by(id=user_id).first()
+                user = database.session.query(User).filter_by(username=username).first()
                 return user
             except NoResultFound:
                 return None

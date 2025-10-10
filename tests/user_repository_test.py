@@ -47,10 +47,10 @@ def test_find_user_found(mocker):
 
     user_repo = UserRepository(mock_db_connection)
 
-    user = user_repo.find_user(1)
+    user = user_repo.find_user_by_username("john_doe")
 
     assert user == mock_user
-    mock_session.query.return_value.filter_by.assert_called_once_with(id=1)
+    mock_session.query.return_value.filter_by.assert_called_once_with(username="john_doe")
 
 def test_find_user_not_found(mocker):
 
@@ -62,6 +62,6 @@ def test_find_user_not_found(mocker):
 
     user_repo = UserRepository(mock_db_connection)
 
-    user = user_repo.find_user(999)
+    user = user_repo.find_user_by_username("Mary")
 
     assert user is None
