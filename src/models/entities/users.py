@@ -2,6 +2,7 @@ from src.models.settings.base import Base
 
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
+from src.models.entities.orders import Order
 
 class User(Base):
     __tablename__ = 'users'
