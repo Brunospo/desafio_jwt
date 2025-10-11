@@ -8,11 +8,19 @@ class UserRegister(UserRegisterInterface):
         self.__password_handler = PasswordHandler()
 
     def register_user(self, username: str, password: str) -> dict:
+        self.__verify_exists_user(username)
+        
         hashed_password = self.__encrypt_password(password)
         self.__register_new_user(username, hashed_password)
 
         response = self.__format_response(username)
         return response
+    
+    def __verify_exists_user(self, username: str) -> None:
+        user = self.__user_repository.find_user_by_username(username)
+
+        if user:
+            raise Exception('User already registered')
     
     def __encrypt_password(self, password: str) -> str:
         hashed_password = self.__password_handler.encrypt_password(password)
