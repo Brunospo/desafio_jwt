@@ -14,11 +14,10 @@ class LoginUser(UserLoginInterface):
         user = self.__find_user(username)
 
         hashed_password = user.password
-        user_id = user.id
 
         self.__verify_correct_password(password, hashed_password)
 
-        jwt_token = self.__create_jwt_token(user_id)
+        jwt_token = self.__create_jwt_token(username)
 
         response = self.__format_response(username, jwt_token)
         return response
@@ -37,8 +36,8 @@ class LoginUser(UserLoginInterface):
         if not is_correct_password:
             raise Exception("Wrong password")
         
-    def __create_jwt_token(self, user_id: int) -> str:
-        payload = {"user_id": user_id}
+    def __create_jwt_token(self, username: str) -> str:
+        payload = {"username": username}
         token = self.__jwt_handler.create_jwt_token(payload)
 
         return token
