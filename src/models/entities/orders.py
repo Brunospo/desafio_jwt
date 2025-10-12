@@ -13,3 +13,11 @@ class Order(Base):
     order_date = Column(DateTime, default=datetime.now, nullable=False)
 
     user = relationship("User", back_populates="orders")
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "order_description": self.order_description,
+            "user_id": self.user_id,
+            "order_date": self.order_date.isoformat()
+        }
