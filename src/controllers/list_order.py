@@ -1,6 +1,7 @@
 from src.controllers.interfaces.list_order import ListOrderInterface
 from src.models.interfaces.user_interface import UserRepositoryInterface
 from src.models.entities.users import User
+from src.errors.types.http_not_found import HttpNotFoundError
 
 class ListOrder(ListOrderInterface):
     def __init__(self, user_repository: UserRepositoryInterface) -> None:
@@ -22,7 +23,7 @@ class ListOrder(ListOrderInterface):
         user = self.__user_repository.find_user_by_username(username)
 
         if not user:
-            raise Exception("User not found")
+            raise HttpNotFoundError("User not found")
         
         return user
     

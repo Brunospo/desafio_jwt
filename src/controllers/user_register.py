@@ -1,6 +1,7 @@
 from src.models.interfaces.user_interface import UserRepositoryInterface
 from src.drivers.password_handler import PasswordHandler
 from .interfaces.user_register import UserRegisterInterface
+from src.errors.types.http_bad_request import HttpBadRequestError
 
 class UserRegister(UserRegisterInterface):
     def __init__(self, user_repository: UserRepositoryInterface) -> None:
@@ -20,7 +21,7 @@ class UserRegister(UserRegisterInterface):
         user = self.__user_repository.find_user_by_username(username)
 
         if user:
-            raise Exception('User already registered')
+            raise HttpBadRequestError('User already registered')
     
     def __encrypt_password(self, password: str) -> str:
         hashed_password = self.__password_handler.encrypt_password(password)

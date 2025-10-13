@@ -2,6 +2,7 @@ from src.controllers.interfaces.create_order import CreateOrderInterface
 from src.models.entities.users import User
 from src.models.interfaces.order_interface import OrderRepositoryInterface
 from src.models.interfaces.user_interface import UserRepositoryInterface
+from src.errors.types.http_not_found import HttpNotFoundError
 
 class CreateOrder(CreateOrderInterface):
     def __init__(self, order_repository: OrderRepositoryInterface, user_repository: UserRepositoryInterface) -> None:
@@ -22,7 +23,7 @@ class CreateOrder(CreateOrderInterface):
         user = self.__user_repository.find_user_by_username(username)
 
         if not user:
-            raise Exception("User not found")
+            raise HttpNotFoundError("User not found")
         
         return user
     

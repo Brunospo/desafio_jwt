@@ -3,6 +3,8 @@ from src.models.entities.users import User
 from src.models.interfaces.user_interface import UserRepositoryInterface
 from src.drivers.password_handler import PasswordHandler
 from src.drivers.jwt_handler import JwtHandler
+from src.errors.types.http_bad_request import HttpBadRequestError
+from src.errors.types.http_not_found import HttpNotFoundError
 
 class LoginUser(UserLoginInterface):
     def __init__(self, user_repository: UserRepositoryInterface) -> None:
@@ -26,7 +28,7 @@ class LoginUser(UserLoginInterface):
         user = self.__user_repository.find_user_by_username(username)
 
         if not user:
-            raise Exception("User not found")
+            raise HttpNotFoundError("User not found")
         
         return user
     
@@ -34,7 +36,7 @@ class LoginUser(UserLoginInterface):
         is_correct_password = self.__password_handler.decrypt_password(password, hashed_password)
 
         if not is_correct_password:
-            raise Exception("Wrong password")
+            raise HttpBadRequestError("Wrong password")
         
     def __create_jwt_token(self, username: str) -> str:
         payload = {"username": username}
