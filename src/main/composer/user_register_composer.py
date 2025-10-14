@@ -1,0 +1,11 @@
+from src.models.settings.connection import db_connection_handler
+from src.models.repositories.user_repository import UserRepository
+from src.controllers.user_register import UserRegister
+from src.views.user_register_view import UserRegisterView
+
+def list_order_composer():
+    user_model = UserRepository(db_connection_handler)
+    controller = UserRegister(user_model)
+    view = UserRegisterView(controller)
+
+    return view
