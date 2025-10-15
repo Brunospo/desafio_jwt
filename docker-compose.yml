@@ -12,6 +12,26 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./init:/docker-entrypoint-initdb.d
+    networks:
+      - network_desafio
+  
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: app_flask
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    networks:
+      - network_desafio
 
 volumes:
   postgres_data:
+
+networks:
+  network_desafio:
+    driver: bridge

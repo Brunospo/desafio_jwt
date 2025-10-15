@@ -1,0 +1,24 @@
+# Diretórios que não devem ir para a imagem
+venv/
+__pycache__/
+tests/
+init/
+
+# Arquivos de configuração e controle de versão
+.git/
+.gitignore
+.pylintrc
+
+# Arquivos temporários e de sistema
+*.pyc
+*.pyo
+*.log
+*.sqlite3
+*.db
+.DS_Store
+
+Dockerfile
+
+# Arquivos de configuração locais
+.env
+*.env
