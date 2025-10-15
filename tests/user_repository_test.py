@@ -43,7 +43,9 @@ def test_find_user_found(mocker):
 
     mock_user = User(id=1, username="john_doe", password="password123")
 
-    mock_session.query.return_value.filter_by.return_value.first.return_value = mock_user
+    mock_query = mock_session.query.return_value
+    mock_query.options.return_value = mock_query
+    mock_query.filter_by.return_value.first.return_value = mock_user
 
     user_repo = UserRepository(mock_db_connection)
 
@@ -58,7 +60,9 @@ def test_find_user_not_found(mocker):
     mock_database = mock_db_connection.__enter__.return_value
     mock_session = mock_database.session
 
-    mock_session.query.return_value.filter_by.return_value.first.return_value = None
+    mock_query = mock_session.query.return_value
+    mock_query.options.return_value = mock_query
+    mock_query.filter_by.return_value.first.return_value = None
 
     user_repo = UserRepository(mock_db_connection)
 

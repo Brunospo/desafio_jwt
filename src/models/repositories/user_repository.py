@@ -2,6 +2,7 @@ from src.models.settings.connection import DbConnectionHandler
 from src.models.entities.users import User
 from src.models.interfaces.user_interface import UserRepositoryInterface
 from sqlalchemy.orm.exc import NoResultFound
+from sqlalchemy.orm import joinedload
 
 class UserRepository(UserRepositoryInterface):
     def __init__(self, db_connection: DbConnectionHandler) -> None:
@@ -20,7 +21,7 @@ class UserRepository(UserRepositoryInterface):
     def find_user_by_username(self, username: str) -> User:
         with self.__db_connection as database:
             try:
-                user = database.session.query(User).filter_by(username=username).first()
+                user = database.session.query(User).options(joinedload(User.orders)).filter_by(username=username).first()
                 return user
             except NoResultFound:
                 return None
