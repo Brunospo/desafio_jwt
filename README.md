@@ -87,8 +87,8 @@ JWT_MINUTS=30    # Tempo de expiração do token em minutos
 1. Clone o repositório:
   
     ```bash
-      git clone https://github.com/seu-usuario/nome-do-repositorio.git
-      cd nome-do-repositorio
+      https://github.com/Brunospo/desafio_jwt.git
+      cd desafio_jwt
     ```
 
 2. Configure o arquivo ``.env`` conforme explicado acima.
