@@ -36,7 +36,7 @@ def login_user() -> None:
 
         return jsonify(http_response.body), http_response.status_code
     
-@user_routes_bp.route('/api/v1/<username>/order/create', methods=['POST'])
+@user_routes_bp.route('/api/v1/user/<username>/order/create', methods=['POST'])
 def create_order(username) -> None:
     try:
         token_information = auth_jwt_verify(username)
@@ -49,7 +49,7 @@ def create_order(username) -> None:
 
         return jsonify(http_response.body), http_response.status_code
     
-@user_routes_bp.route('/api/v1/<username>/order/list', methods=['GET'])
+@user_routes_bp.route('/api/v1/user/<username>/order/list', methods=['GET'])
 def list_order(username) -> None:
     try:
         token_information = auth_jwt_verify(username)
